@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7-й підрозділ зв'язку ДПСУ | Інноваційний захист кордонів</title>
+    <meta name="description" content="Державна прикордонна служба України, 7-й підрозділ зв'язку">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- EmailJS SDK для відправки на email -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+<div class="loader-container" id="loader">
+    <div class="cyber-loader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">Ініціалізація систем...</div>
+    </div>
+</div>
+
+<!-- Welcome Message -->
+<div class="welcome-message" id="welcomeMessage">
+    <button class="welcome-close" id="welcomeClose"><i class="fas fa-times"></i></button>
+    <div class="welcome-header">
+        <div class="welcome-icon">👋</div>
+        <div>
+            <div class="welcome-title">Шановний відвідувач!</div>
+            <div class="welcome-subtitle">7-й підрозділ ДПСУ</div>
+        </div>
+    </div>
+    <div class="welcome-text">
+        Дякуємо, що цікавитесь службою в <strong>елітному підрозділі зв'язку</strong>.
+        Разом ми будуємо безпечне майбутнє України. 🇺🇦<br><br>
+        Маєте питання? Наш <strong>AI-консультант</strong> готовий допомогти 24/7!
+    </div>
+    <div class="welcome-actions">
+        <button class="welcome-btn welcome-btn-primary" onclick="document.getElementById('vacancies').scrollIntoView({behavior:'smooth'}); closeWelcome();">
+            <i class="fas fa-briefcase"></i> Вакансії
+        </button>
+        <button class="welcome-btn welcome-btn-secondary" onclick="toggleAI(); closeWelcome();">
+            <i class="fas fa-robot"></i> AI Чат
+        </button>
+    </div>
+</div>
+
+<header class="header" id="header">
+    <div class="header-container">
+        <div class="logo">
+            <svg width="40" height="40" viewBox="0 0 100 100">
+                <path d="M50 10 L90 30 L90 70 L50 90 L10 70 L10 30 Z" stroke="currentColor" stroke-width="2" fill="none" style="color: var(--ua-blue)"/>
+                <circle cx="50" cy="50" r="15" stroke="var(--primary-green)" stroke-width="2" fill="var(--primary-green)" fill-opacity="0.2"/>
+                <path d="M50 35 L50 65 M35 50 L65 50" stroke="var(--primary-cyan)" stroke-width="2"/>
+            </svg>
+            <div class="logo-text">
+                <h1>ДПСУ</h1>
+                <span>7-й підрозділ зв'язку</span>
+            </div>
+        </div>
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Головна</a></li>
+                <li><a href="#monitoring" class="nav-link">Моніторинг</a></li>
+                <li><a href="#thermal-sim" class="nav-link">Тепловізори</a></li>
+                <li><a href="#cybersecurity" class="nav-link">Кібербезпека</a></li>
+                <li><a href="#vacancies" class="nav-link">Вакансії</a></li>
+                <li><a href="#faq" class="nav-link">FAQ</a></li>
+                <li><a href="#apply" class="nav-link">Заявка</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <button class="theme-toggle" id="themeToggle" title="Змінити тему"><i class="fas fa-moon"></i></button>
+            <button class="mobile-menu-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </div>
+</header>
+
+<section id="home" class="hero">
+    <div class="hero-bg">
+        <canvas id="heroCanvas"></canvas>
+        <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content reveal-element">
+        <div class="hero-badge"><span>🇺🇦</span><span>7 прикордонний Карпатський загін</span></div>
+        <h1 class="hero-title">
+            <span class="title-line">7 прикордонний Карпатський загін</span>
+            <span class="title-line gradient-text">ЗАХИСТ СЬОГОДНІ</span>
+        </h1>
+        <p class="hero-description">
+            <h3>Основні завдання 7-го прикордонного Карпатського загону</h3>
+            <p>Обов'язки залежать від посади та напрямку служби, але базово включають:</p>
+            <ul class="tasks-list">
+                <li>📋 <strong>Моніторинг державного кордону</strong> — цілодобове спостереження</li>
+                <li>🚨 <strong>Оперативне реагування на порушення</strong></li>
+                <li>🔧 <strong>Технічне обслуговування інфраструктури</strong></li>
+                <li>📊 <strong>Ведення звітності та журналів</strong></li>
+                <li>🔒 <strong>Дотримання режиму державного кордону</strong></li>
+                <li>👥 <strong>Взаємодія з підрозділами ДПСУ</strong></li>
+                <li>🛡️ <strong>Боротьба з організованою злочинністю</strong></li>
+            </ul>
+        </p>
+        <div class="hero-buttons">
+            <a href="#vacancies" class="btn btn-primary"><i class="fas fa-shield-alt"></i> Долучитися</a>
+            <a href="#monitoring" class="btn btn-secondary"><i class="fas fa-map-marked-alt"></i> Моніторинг</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item"><div class="stat-number" data-target="24">0</div><div class="stat-label">/7 Моніторинг</div></div>
+            <div class="stat-item"><div class="stat-number" data-target="100">0</div><div class="stat-label">% Захист даних</div></div>
+            <div class="stat-item"><div class="stat-number" data-target="500">0</div><div class="stat-label">+ Дронів</div></div>
+        </div>
+    </div>
+    <div class="hero-scroll"><span>Прокрутіть вниз</span><i class="fas fa-chevron-down"></i></div>
+</section>
+
+<section id="monitoring" class="monitoring section-padding">
+    <div class="container">
+        <div class="section-header reveal-element">
+            <span class="section-tag">Моніторинг 24/7</span>
+            <h2 class="section-title">Ситуаційний центр</h2>
+            <p class="section-subtitle">Геопросторовий моніторинг державного кордону в реальному часі</p>
+        </div>
+        <div class="monitoring-container">
+            <div class="monitoring-map reveal-element">
+                <div class="map-container">
+                    <canvas id="mapCanvas"></canvas>
+                    <div class="map-controls">
+                        <button class="map-control" onclick="zoomRadar(0.2)"><i class="fas fa-plus"></i></button>
+                        <button class="map-control" onclick="zoomRadar(-0.2)"><i class="fas fa-minus"></i></button>
+                        <button class="map-control" onclick="resetRadar()"><i class="fas fa-compress-arrows-alt"></i></button>
+                    </div>
+                    <div class="map-legend">
+                        <div class="legend-item"><span class="legend-color" style="background: #00ff66;"></span> Активна зона</div>
+                        <div class="legend-item"><span class="legend-color" style="background: #ff4444;"></span> Загроза</div>
+                        <div class="legend-item"><span class="legend-color" style="background: #ffaa00;"></span> Патруль</div>
+                        <div class="legend-item"><span class="legend-color" style="background: #00aaff;"></span> Дрони</div>
+                    </div>
+                </div>
+            </div>
+            <div class="monitoring-data reveal-element">
+                <div class="data-panel">
+                    <h3><i class="fas fa-chart-simple"></i> Статистика кордону</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card"><div class="stat-value" id="borderLength">6993</div><div class="stat-name">Довжина (км)</div></div>
+                        <div class="stat-card"><div class="stat-value" id="activeDrones">0</div><div class="stat-name">Активних дронів</div></div>
+                        <div class="stat-card"><div class="stat-value" id="thermalCams">0</div><div class="stat-name">Тепловізорів</div></div>
+                        <div class="stat-card"><div class="stat-value" id="todayIncidents">0</div><div class="stat-name">Інцидентів</div></div>
+                    </div>
+                </div>
+                <div class="data-panel">
+                    <h3><i class="fas fa-list"></i> Останні події</h3>
+                    <div class="events-list" id="eventsList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="thermal-sim" class="thermal-sim section-padding" style="background: var(--bg-panel);">
+    <div class="container">
+        <div class="section-header reveal-element">
+            <span class="section-tag">Демонстрація</span>
+            <h2 class="section-title">Тепловізійна система</h2>
+            <p class="section-subtitle">Як це працює: інтерактивна демонстрація можливостей</p>
+        </div>
+        <div class="thermal-container">
+            <div class="thermal-viewer reveal-element">
+                <canvas id="thermalCanvas" width="800" height="450"></canvas>
+                <div class="thermal-controls">
+                    <div class="thermal-mode">
+                        <button class="thermal-mode-btn active" data-mode="normal">Normal</button>
+                        <button class="thermal-mode-btn" data-mode="hot">Hot Spot</button>
+                        <button class="thermal-mode-btn" data-mode="edge">Edge</button>
+                    </div>
+                    <div class="thermal-zoom">
+                        <button class="thermal-zoom-btn" data-zoom="in"><i class="fas fa-search-plus"></i></button>
+                        <button class="thermal-zoom-btn" data-zoom="out"><i class="fas fa-search-minus"></i></button>
+                        <span class="zoom-level">1x</span>
+                    </div>
+                </div>
+                <div class="thermal-info">
+                    <div class="temp-display">
+                        <span>MAX: <strong id="maxTemp">0</strong>°C</span>
+                        <span>MIN: <strong id="minTemp">0</strong>°C</span>
+                        <span>ЦІЛЕЙ: <strong id="targetCount">0</strong></span>
+                    </div>
+                </div>
+            </div>
+            <div class="thermal-explanation reveal-element">
+                <h4>Біспектральні камери нового покоління</h4>
+                <p>Наші тепловізійні системи поєднують:</p>
+                <ul>
+                    <li>✅ Високочутливий матричний детектор</li>
+                    <li>✅ AI-алгоритми виявлення людей та техніки</li>
+                    <li>✅ Автоматичне відстеження цілей</li>
+                    <li>✅ Інтеграцію з системами оповіщення</li>
+                    <li>✅ Працюють за будь-яких погодних умов</li>
+                </ul>
+                <div class="tech-specs">
+                    <div class="spec-item"><span>Дальність виявлення:</span><strong>до 15 км</strong></div>
+                    <div class="spec-item"><span>Кут огляду:</span><strong>24° - 6°</strong></div>
+                    <div class="spec-item"><span>Частота кадрів:</span><strong>30 Гц</strong></div>
+                    <div class="spec-item"><span>Роздільна здатність:</span><strong>640×480</strong></div>
+                    <div class="spec-item"><span>Точність AI:</span><strong>99.5%</strong></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="cybersecurity" class="cybersecurity section-padding">
+    <div class="container">
+        <div class="section-header reveal-element">
+            <span class="section-tag">Захист</span>
+            <h2 class="section-title">Кібербезпека</h2>
+            <p class="section-subtitle">Захист інформаційної інфраструктури</p>
+        </div>
+        <div class="cyber-grid">
+            <div class="cyber-card reveal-element">
+                <div class="cyber-icon"><i class="fas fa-shield-virus"></i></div>
+                <h3>Захист від кібератак</h3>
+                <p>Багаторівнева система захисту від DDoS-атак, шкідливого ПЗ та несанкціонованого доступу</p>
+                <div class="cyber-progress"><div class="progress-bar"><div class="progress-fill" style="width: 99.97%"></div></div><span>99.97% захищених атак</span></div>
+            </div>
+            <div class="cyber-card reveal-element">
+                <div class="cyber-icon"><i class="fas fa-lock"></i></div>
+                <h3>Криптографічний захист</h3>
+                <p>Шифрування всіх каналів зв'язку, захист передачі даних та кінцевих пристроїв</p>
+                <div class="cyber-progress"><div class="progress-bar"><div class="progress-fill" style="width: 100%"></div></div><span>100% каналів захищено</span></div>
+            </div>
+            <div class="cyber-card reveal-element">
+                <div class="cyber-icon"><i class="fas fa-eye"></i></div>
+                <h3>Security Operations Center</h3>
+                <p>Цілодобовий моніторинг загроз, реагування на інциденти та аналітика</p>
+                <div class="cyber-progress"><div class="progress-bar"><div class="progress-fill" style="width: 100%"></div></div><span>24/7 моніторинг</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="vacancies" class="vacancies section-padding" style="background: var(--bg-panel);">
+    <div class="container">
+        <div class="section-header reveal-element">
+            <span class="section-tag">Кар'єра</span>
+            <h2 class="section-title">Актуальні вакансії</h2>
+            <p class="section-subtitle">Натисніть на вакансію для детальної інформації</p>
+        </div>
+        <div class="vacancies-filter reveal-element">
+            <button class="filter-btn active" data-filter="all">Всі</button>
+            <button class="filter-btn" data-filter="technical">Технічні</button>
+            <button class="filter-btn" data-filter="operation">Оперативні</button>
+            <button class="filter-btn" data-filter="cyber">Кібербезпека</button>
+        </div>
+        <div class="vacancies-grid" id="vacanciesGrid"></div>
+    </div>
+</section>
+
+<div class="vacancy-modal-overlay" id="vacancyModal">
+    <div class="vacancy-modal-content">
+        <button class="vacancy-modal-close" onclick="closeVacancyModal()"><i class="fas fa-times"></i></button>
+        <div class="vacancy-modal-icon" id="modalIcon"><i class="fas fa-helicopter"></i></div>
+        <h2 id="modalTitle">Назва вакансії</h2>
+        <div class="vacancy-modal-salary" id="modalSalary">0 грн</div>
+        <div id="modalFullDescription"></div>
+        <button class="vacancy-modal-apply" onclick="applyFromModal()"><i class="fas fa-paper-plane"></i> Подати заявку на цю вакансію</button>
+    </div>
+</div>
+
+<section id="apply" class="apply-section section-padding">
+    <div class="container">
+        <div class="apply-wrapper">
+            <div class="apply-info reveal-element">
+                <h2>Подати заявку</h2>
+                <p>Заповніть форму — ваші дані передаються захищеним каналом у відділ кадрів та дублюються в месенджери.</p>
+                <div class="apply-benefits">
+                    <div class="benefit"><i class="fas fa-check-circle"></i><span>Швидкий розгляд (24-48 год)</span></div>
+                    <div class="benefit"><i class="fas fa-check-circle"></i><span>Повна конфіденційність (NDA)</span></div>
+                    <div class="benefit"><i class="fas fa-check-circle"></i><span>Підтримка 24/7</span></div>
+                    <div class="benefit"><i class="fas fa-check-circle"></i><span>Тільки українська мова</span></div>
+                </div>
+            </div>
+            <div class="apply-form-container reveal-element">
+                <form id="applicationForm">
+                    <div class="form-group"><label>ПІБ <span class="required">*</span></label><input type="text" name="fullName" required placeholder="Прізвище Ім'я По батькові"></div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Телефон <span class="required">*</span></label><input type="tel" name="phone" required placeholder="+380 XX XXX XXXX"></div>
+                        <div class="form-group"><label>Email</label><input type="email" name="email" placeholder="example@email.com"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Бажана спеціалізація <span class="required">*</span></label>
+                        <select name="specialty" id="specialtySelect" required>
+                            <option value="">Виберіть спеціалізацію</option>
+                            <option value="border_inspector">Інспектор прикордонної служби</option>
+                            <option value="border_control">Інспектор прикордонного контролю</option>
+                            <option value="cinologist">Інспектор-кінолог</option>
+                            <option value="paramedic">Інспектор-фельдшер</option>
+                            <option value="translator">Інспектор-перекладач</option>
+                            <option value="drone_operator">Оператор БПЛА</option>
+                            <option value="it_specialist">Технік автоматизованих систем</option>
+                            <option value="driver">Водій</option>
+                            <option value="cook">Кухар</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Досвід роботи</label><textarea name="experience" rows="3" placeholder="Розкажіть про ваш досвід..."></textarea></div>
+                    <div class="form-group"><label>Мотивація <span class="required">*</span></label><textarea name="motivation" rows="3" required placeholder="Чому ви хочете служити в 7-му підрозділі?"></textarea></div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" required>
+                            <span>Я даю згоду на обробку персональних даних та підтверджую, що вся інформація вказана українською мовою</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block"><span>Відправити заявку</span><i class="fas fa-arrow-right"></i></button>
+                    <div id="formStatus" class="form-status"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="faq" class="faq-section section-padding">
+    <div class="container">
+        <div class="section-header reveal-element">
+            <span class="section-tag">FAQ</span>
+            <h2 class="section-title">Питання-відповіді</h2>
+            <p class="section-subtitle">Найпоширеніші запитання</p>
+        </div>
+        <div class="faq-grid">
+            <div class="faq-item reveal-element">
+                <div class="faq-question"><span>Які обов'язки потрібно виконувати?</span><i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer"><div>
+                    <p>Обов'язки залежать від посади, але базово включають:</p>
+                    <ul>
+                        <li>📋 Моніторинг телеметрії та систем спостереження</li>
+                        <li>🚨 Оперативне реагування на тривоги</li>
+                        <li>🔧 Технічне обслуговування обладнання</li>
+                        <li>📊 Ведення звітності та журналів</li>
+                        <li>🔒 Дотримання режиму таємниці</li>
+                        <li>👥 Взаємодія з іншими підрозділами ДПСУ</li>
+                    </ul>
+                </div></div>
+            </div>
+            <div class="faq-item reveal-element">
+                <div class="faq-question"><span>Які вимоги до кандидатів?</span><i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer"><div>
+                    <p><strong>Загальні вимоги до кандидатів:</strong></p>
+                    <ul>
+                        <li>✅ Громадянство України</li><li>✅ Вік від 18 до 40 років</li>
+                        <li>✅ Повна загальна середня освіта</li><li>✅ Відсутність судимостей</li>
+                        <li>✅ Медична придатність (ВЛК)</li><li>✅ Психологічна стабільність</li>
+                        <li>✅ Готовність до фізичних навантажень</li>
+                    </ul>
+                </div></div>
+            </div>
+            <div class="faq-item reveal-element">
+                <div class="faq-question"><span>Як проходить відбір?</span><i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer"><div>
+                    <p><strong>Етапи відбору:</strong></p>
+                    <ol>
+                        <li>📝 Перевірка анкети та документів</li>
+                        <li>💬 Співбесіда з фахівцями підрозділу</li>
+                        <li>📊 Тестування професійних навичок</li>
+                        <li>🏥 Військово-лікарська комісія (ВЛК)</li>
+                        <li>🔒 Оформлення допуску до державної таємниці</li>
+                        <li>📋 Підписання контракту</li>
+                    </ol>
+                    <p>Тривалість відбору: від 2 до 4 тижнів.</p>
+                </div></div>
+            </div>
+            <div class="faq-item reveal-element">
+                <div class="faq-question"><span>Чи передбачене проживання?</span><i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer"><div>
+                    <p>Так, військовослужбовцям надається:</p>
+                    <ul>
+                        <li>🏠 Службове житло на час служби</li>
+                        <li>🏢 Гуртожиток для одинаків</li>
+                        <li>💰 Компенсація оренди житла (50%)</li>
+                        <li>🏦 Пільгова іпотека під 3% річних</li>
+                        <li>🌍 Земельна ділянка (після 5 років служби)</li>
+                    </ul>
+                </div></div>
+            </div>
+            <div class="faq-item reveal-element">
+                <div class="faq-question"><span>Які соціальні гарантії?</span><i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer"><div>
+                    <ul>
+                        <li>💰 Стабільна зарплата з надбавками</li>
+                        <li>🏥 Безкоштовне медичне обслуговування</li>
+                        <li>🏖️ Щорічна відпустка 30 днів</li>
+                        <li>🎓 Безкоштовне навчання у вишах</li>
+                        <li>🏦 Пільгова іпотека</li>
+                        <li>👨‍👩‍👧‍👦 Допомога при народженні дитини</li>
+                        <li>🏛️ Вихід на пенсію після 20 років служби</li>
+                    </ul>
+                </div></div>
+            </div>
+            <div class="faq-item reveal-element">
+                <div class="faq-question"><span>Де проходить служба?</span><i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer"><div>
+                    <p>Місце служби визначається після укладання контракту. Служба може проходити у військових частинах на території України, зокрема в центральних, західних або східних регіонах.</p>
+                </div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="ua-bar"></div>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <svg width="40" height="40" viewBox="0 0 100 100" style="fill: var(--ua-yellow);">
+                        <path d="M50 10 L90 30 L90 70 L50 90 L10 70 L10 30 Z" stroke="currentColor" stroke-width="2" fill="none" style="color: var(--ua-blue)"/>
+                        <circle cx="50" cy="50" r="15" stroke="var(--primary-green)" stroke-width="2" fill="var(--primary-green)" fill-opacity="0.2"/>
+                    </svg>
+                    <div class="footer-logo-text"><h3>ДПСУ</h3><span>7-й підрозділ зв'язку</span></div>
+                </div>
+                <p>Інноваційні технології на варті державного кордону України</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-telegram"></i></a><a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-col"><h4>Навігація</h4><ul>
+                <li><a href="#monitoring">Моніторинг</a></li><li><a href="#thermal-sim">Тепловізори</a></li>
+                <li><a href="#cybersecurity">Кібербезпека</a></li><li><a href="#vacancies">Вакансії</a></li><li><a href="#faq">FAQ</a></li>
+            </ul></div>
+            <div class="footer-col"><h4>Контакти</h4><ul class="contact-info">
+                <li><i class="fas fa-phone"></i> +380 (44) 123-45-67</li>
+                <li><i class="fas fa-envelope"></i> info@dpsu-7.gov.ua</li>
+                <li><i class="fas fa-map-marker-alt"></i> м. Київ</li>
+                <li><i class="fas fa-clock"></i> Цілодобово</li>
+            </ul></div>
+            <div class="footer-col"><h4>Робочий час</h4><ul style="color: var(--text-secondary); font-size: 14px;">
+                <li>Чергова частина: 24/7</li>
+                <li>Канцелярія: Пн-Пт 9:00-18:00</li>
+                <li>Гаряча лінія: 0-800-50-00-77</li>
+            </ul></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2024-2026 ДПСУ. 7-й підрозділ зв'язку. Всі права захищено. СЛАВА УКРАЇНІ 🇺🇦</p></div>
+    </div>
+</footer>
+
+<!-- AI ASSISTANT -->
+<div class="ai-assistant">
+    <button class="ai-toggle" id="aiToggle" aria-label="AI Помічник">
+        <i class="fas fa-robot"></i>
+        <span class="ai-status"></span>
+        <span class="ai-badge" id="aiBadge" style="display:none;">1</span>
+    </button>
+    <div class="ai-panel" id="aiPanel">
+        <div class="ai-header">
+            <div class="ai-header-info">
+                <i class="fas fa-microchip"></i>
+                <span>DPSU-AI Консультант</span>
+            </div>
+            <div class="ai-header-status">ONLINE</div>
+            <button class="ai-close" id="aiClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="ai-body" id="aiChatBox"></div>
+        <div class="ai-input-area">
+            <input type="text" id="aiInput" placeholder="Задайте питання про службу..." autocomplete="off">
+            <button id="aiSendBtn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+        <div class="ai-suggestions">
+            <button class="ai-suggestion" data-question="Які вакансії доступні?">📋Вакансії</button>
+            <button class="ai-suggestion" data-question="Які документи потрібні?">📄 Документи</button>
+            <button class="ai-suggestion" data-question="Що таке ДПСУ?">🛡️ ДПСУ</button>
+            <button class="ai-suggestion" data-question="Як подати заявку?">📝 Заявка</button>
+            <button class="ai-suggestion" data-question="Соціальні гарантії">💼 Гарантії</button>
+            <button class="ai-suggestion" data-question="Розкажіть про технології">🛸 Технології</button>
+            <button class="ai-suggestion" data-question="Яка зарплата?">💰 Зарплата</button>
+            <button class="ai-suggestion" data-question="Контакти">📞 Контакти</button>
+        </div>
+    </div>
+</div>
+
+<div class="notification" id="notification" style="display:none;">
+    <i class="fas fa-check-circle" style="color:var(--primary-green)"></i>
+    <span id="notificationText">Повідомлення</span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

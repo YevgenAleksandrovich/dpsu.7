@@ -1,13 +1,9 @@
-// ============ КОНФІГУРАЦІЯ ІНТЕГРАЦІЙ ============
-// 1. GOOGLE APPS SCRIPT URL 
+// ============ КОНФІГУРАЦІЯ ============
 const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby7VIQ5V9D5m6GBgL61wuCnFcz9wnNUOjWT6n1W3JEKzyt8P4aIYFVUQNNi_zy235G5TQ/exec'; // Встав свій URL
-
-// 2. EMAILJS налаштування (реєструєшся на emailjs.com)
 const EMAILJS_PUBLIC_KEY = 'YOUR_PUBLIC_KEY';
 const EMAILJS_SERVICE_ID = 'YOUR_SERVICE_ID';
 const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
 
-// Ініціалізація EmailJS
 (function(){ emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); })();
 
 // ============ LOADER ============
@@ -18,18 +14,21 @@ setTimeout(() => {
 
 // ============ WELCOME MESSAGE ============
 function closeWelcome() {
-    const w = document.getElementById('welcomeMessage');
-    w.classList.remove('active');
+    const overlay = document.getElementById('welcomeOverlay');
+    overlay.classList.remove('active');
     localStorage.setItem('welcomeSeen', 'true');
 }
 document.getElementById('welcomeClose').addEventListener('click', closeWelcome);
+document.getElementById('welcomeOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeWelcome();
+});
 setTimeout(() => {
     if (!localStorage.getItem('welcomeSeen')) {
-        document.getElementById('welcomeMessage').classList.add('active');
+        document.getElementById('welcomeOverlay').classList.add('active');
     }
-}, 2500);
+}, 1500);
 
-// ============ HEADER ============
+// ============ HEADER & MOBILE MENU ============
 window.addEventListener('scroll', () => {
     const header = document.getElementById('header');
     if(header) header.classList.toggle('scrolled', window.scrollY > 50);
@@ -37,8 +36,15 @@ window.addEventListener('scroll', () => {
 document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', function(e) {
         const target = document.querySelector(this.getAttribute('href'));
-        if(target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+        if(target) { 
+            e.preventDefault(); 
+            target.scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('mobileNav').classList.remove('active');
+        }
     });
+});
+document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+    document.getElementById('mobileNav').classList.toggle('active');
 });
 
 // ============ THEME ============
@@ -64,32 +70,31 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
 document.querySelectorAll('.reveal-element').forEach(el => revealObserver.observe(el));
 
-// ============ HERO CANVAS (МОЛЕКУЛЯРНА СІТКА) ============
+// ============ HERO CANVAS ============
 (function() {
     const canvas = document.getElementById('heroCanvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     let particles = [];
-    const particleCount = 150;
+    const isMobile = window.innerWidth < 768;
+    const particleCount = isMobile ? 60 : 150;
     const techNodes = [
-        { type: 'drone', x: 0.15, y: 0.25, icon: '🚁', label: 'БпЛА-1', radius: 28 },
-        { type: 'radar', x: 0.70, y: 0.20, icon: '📡', label: 'РАДАР-1', radius: 28 },
-        { type: 'thermal', x: 0.85, y: 0.55, icon: '🌡️', label: 'ТЕПЛОВІЗОР', radius: 28 },
-        { type: 'sensor', x: 0.10, y: 0.65, icon: '📷', label: 'СЕНСОР-1', radius: 26 },
-        { type: 'drone', x: 0.45, y: 0.45, icon: '🚁', label: 'БпЛА-2', radius: 26 },
-        { type: 'radar', x: 0.30, y: 0.60, icon: '📡', label: 'РАДАР-2', radius: 26 },
-        { type: 'thermal', x: 0.60, y: 0.75, icon: '🌡️', label: 'КАМЕРА-1', radius: 26 },
-        { type: 'sensor', x: 0.40, y: 0.15, icon: '📷', label: 'СЕНСОР-2', radius: 26 },
-        { type: 'drone', x: 0.75, y: 0.80, icon: '🚁', label: 'ДРОН-3', radius: 25 },
-        { type: 'radar', x: 0.90, y: 0.35, icon: '📡', label: 'РЛС-3', radius: 26 },
-        { type: 'thermal', x: 0.22, y: 0.82, icon: '🌡️', label: 'КАМЕРА-2', radius: 25 },
-        { type: 'sensor', x: 0.52, y: 0.88, icon: '📷', label: 'ДЕТЕКТОР', radius: 24 }
+        { type: 'drone', x: 0.15, y: 0.25, icon: '🚁', label: 'БпЛА-1', radius: isMobile ? 18 : 28 },
+        { type: 'radar', x: 0.70, y: 0.20, icon: '📡', label: 'РАДАР-1', radius: isMobile ? 18 : 28 },
+        { type: 'thermal', x: 0.85, y: 0.55, icon: '🌡️', label: 'ТЕПЛОВІЗОР', radius: isMobile ? 18 : 28 },
+        { type: 'sensor', x: 0.10, y: 0.65, icon: '📷', label: 'СЕНСОР-1', radius: isMobile ? 16 : 26 },
+        { type: 'drone', x: 0.45, y: 0.45, icon: '🚁', label: 'БпЛА-2', radius: isMobile ? 16 : 26 },
+        { type: 'radar', x: 0.30, y: 0.60, icon: '📡', label: 'РАДАР-2', radius: isMobile ? 16 : 26 },
+        { type: 'thermal', x: 0.60, y: 0.75, icon: '🌡️', label: 'КАМЕРА-1', radius: isMobile ? 16 : 26 },
+        { type: 'sensor', x: 0.40, y: 0.15, icon: '📷', label: 'СЕНСОР-2', radius: isMobile ? 16 : 26 }
     ];
     function resize() {
-        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        canvas.width = window.innerWidth; 
+        canvas.height = window.innerHeight;
         techNodes.forEach(n => { n.xA = n.x * canvas.width; n.yA = n.y * canvas.height; });
     }
-    resize(); window.addEventListener('resize', resize);
+    resize(); 
+    window.addEventListener('resize', resize);
     for (let i = 0; i < particleCount; i++) {
         particles.push({
             x: Math.random() * canvas.width, y: Math.random() * canvas.height,
@@ -135,12 +140,6 @@ document.querySelectorAll('.reveal-element').forEach(el => revealObserver.observ
                 if (dist < 350) {
                     ctx.beginPath(); ctx.moveTo(techNodes[i].xA, techNodes[i].yA); ctx.lineTo(techNodes[j].xA, techNodes[j].yA);
                     ctx.strokeStyle = `rgba(0, 212, 255, ${0.3 * (1 - dist/380)})`; ctx.lineWidth = 1.2; ctx.stroke();
-                    const midX = (techNodes[i].xA + techNodes[j].xA) / 2, midY = (techNodes[i].yA + techNodes[j].yA) / 2;
-                    const angle = Math.atan2(dy, dx);
-                    ctx.beginPath(); ctx.moveTo(midX, midY);
-                    ctx.lineTo(midX - 5 * Math.cos(angle - 0.4), midY - 5 * Math.sin(angle - 0.4));
-                    ctx.lineTo(midX - 5 * Math.cos(angle + 0.4), midY - 5 * Math.sin(angle + 0.4));
-                    ctx.fillStyle = 'rgba(0, 255, 136, 0.6)'; ctx.fill();
                 }
             }
         }
@@ -154,41 +153,19 @@ document.querySelectorAll('.reveal-element').forEach(el => revealObserver.observ
             ctx.fillStyle = 'rgba(0, 212, 255, 0.2)'; ctx.fill();
             ctx.beginPath(); ctx.arc(node.xA, node.yA, node.radius - 5, 0, Math.PI * 2);
             ctx.fillStyle = 'rgba(0, 20, 40, 0.85)'; ctx.fill();
-            ctx.font = `${node.radius + 10}px monospace`; ctx.fillStyle = '#00d4ff';
+            ctx.font = `${node.radius}px monospace`; ctx.fillStyle = '#00d4ff';
             ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
             ctx.fillText(node.icon, node.xA, node.yA);
-            ctx.font = 'bold 9px monospace'; ctx.fillStyle = '#00ff88';
-            ctx.fillText(node.label, node.xA, node.yA + node.radius + 6);
+            if (!isMobile) {
+                ctx.font = 'bold 9px monospace'; ctx.fillStyle = '#00ff88';
+                ctx.fillText(node.label, node.xA, node.yA + node.radius + 10);
+            }
             if (node.type === 'radar') {
                 ctx.beginPath(); const angle = frame * 0.035;
                 ctx.moveTo(node.xA, node.yA);
                 ctx.lineTo(node.xA + Math.cos(angle) * node.radius * 1.6, node.yA + Math.sin(angle) * node.radius * 1.6);
                 ctx.lineTo(node.xA + Math.cos(angle + 0.3) * node.radius * 1.1, node.yA + Math.sin(angle + 0.3) * node.radius * 1.1);
                 ctx.fillStyle = 'rgba(0, 255, 136, 0.45)'; ctx.fill();
-            }
-            if (node.type === 'drone') {
-                const rot = frame * 0.1;
-                ctx.beginPath(); ctx.ellipse(node.xA, node.yA - 5, 10, 2.5, rot, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(0, 212, 255, 0.55)'; ctx.fill();
-                ctx.beginPath(); ctx.ellipse(node.xA, node.yA - 5, 10, 2.5, -rot, 0, Math.PI * 2); ctx.fill();
-            }
-            if (node.type === 'thermal') {
-                for (let i = 0; i < 3; i++) {
-                    ctx.beginPath();
-                    ctx.arc(node.xA, node.yA, node.radius + 5 + i * 3 + Math.sin(frame * 0.1 + i) * 2, 0, Math.PI * 2);
-                    ctx.strokeStyle = `rgba(255, 100, 0, ${0.25 - i * 0.06})`; ctx.lineWidth = 1.2; ctx.stroke();
-                }
-            }
-            if (node.type === 'sensor') {
-                ctx.beginPath();
-                ctx.arc(node.xA, node.yA, node.radius + 4 + Math.sin(frame * 0.15) * 2, 0, Math.PI * 2);
-                ctx.strokeStyle = 'rgba(0, 255, 136, 0.6)'; ctx.lineWidth = 1.2; ctx.stroke();
-                for (let i = 0; i < 4; i++) {
-                    const angle2 = frame * 0.045 + i * Math.PI / 2;
-                    ctx.beginPath(); ctx.moveTo(node.xA, node.yA);
-                    ctx.lineTo(node.xA + Math.cos(angle2) * (node.radius + 10), node.yA + Math.sin(angle2) * (node.radius + 10));
-                    ctx.strokeStyle = 'rgba(0, 212, 255, 0.45)'; ctx.stroke();
-                }
             }
         });
         frame++; requestAnimationFrame(draw);
@@ -213,69 +190,27 @@ function resetRadar() {
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     let width, height;
-    const ukrainePath = [[0.18, 0.22], [0.32, 0.15], [0.48, 0.18], [0.62, 0.12], [0.72, 0.18], [0.82, 0.28], [0.88, 0.42], [0.86, 0.58], [0.78, 0.72], [0.65, 0.82], [0.52, 0.88], [0.38, 0.85], [0.28, 0.78], [0.18, 0.68], [0.12, 0.52], [0.15, 0.35]];
-    const crimea = [[0.52, 0.88], [0.58, 0.95], [0.68, 0.92], [0.65, 0.82]];
     let thermalSpots = [], radarAngle = 0, blips = [];
+    
     function resize() {
         const rect = canvas.parentElement.getBoundingClientRect();
-        canvas.width = rect.width; canvas.height = rect.height;
-        width = canvas.width; height = canvas.height;
+        canvas.width = rect.width; 
+        canvas.height = rect.height;
+        width = canvas.width; 
+        height = canvas.height;
         initThermalSpots();
     }
     function initThermalSpots() {
         thermalSpots = [];
-        for (let i = 0; i < 20; i++) {
-            const bp = ukrainePath[Math.floor(Math.random() * ukrainePath.length)];
+        for (let i = 0; i < 15; i++) {
             thermalSpots.push({
-                x: (bp[0] + (Math.random() - 0.5) * 0.1) * width,
-                y: (bp[1] + (Math.random() - 0.5) * 0.1) * height,
-                r: Math.random() * 30 + 15, temp: Math.random() * 100,
-                vx: (Math.random() - 0.5) * 0.2, vy: (Math.random() - 0.5) * 0.2,
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 20 + 10, temp: Math.random() * 100,
+                vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
                 phase: Math.random() * Math.PI * 2
             });
         }
-    }
-    function drawUkraine() {
-        ctx.strokeStyle = 'rgba(0, 212, 255, 0.08)'; ctx.lineWidth = 1;
-        for (let i = 0; i < width; i += 40) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, height); ctx.stroke(); }
-        for (let i = 0; i < height; i += 40) { ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(width, i); ctx.stroke(); }
-        ctx.beginPath();
-        ukrainePath.forEach((p, i) => {
-            const x = p[0] * width, y = p[1] * height;
-            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        });
-        ctx.closePath(); ctx.fillStyle = 'rgba(0, 87, 184, 0.15)'; ctx.fill();
-        ctx.strokeStyle = '#00d4ff'; ctx.lineWidth = 2; ctx.stroke();
-        ctx.beginPath();
-        crimea.forEach((p, i) => {
-            const x = p[0] * width, y = p[1] * height;
-            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        });
-        ctx.closePath(); ctx.fillStyle = 'rgba(0, 87, 184, 0.1)'; ctx.fill();
-        ctx.strokeStyle = '#00d4ff'; ctx.lineWidth = 1.5; ctx.stroke();
-        ctx.fillStyle = 'rgba(0, 212, 255, 0.6)'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
-        ctx.fillText('UKRAINE :: BORDER MONITORING', width / 2, 30);
-        ctx.fillStyle = 'rgba(255, 157, 0, 0.8)'; ctx.font = '10px monospace';
-        ctx.fillText(`LAT: 48.3794° N  |  LNG: 31.1656° E`, width / 2, 50);
-    }
-    function drawThermalSpots() {
-        thermalSpots.forEach(s => {
-            s.x += s.vx; s.y += s.vy; s.phase += 0.02;
-            s.temp = 40 + Math.sin(s.phase) * 30;
-            if (s.x < 0 || s.x > width) s.vx *= -1;
-            if (s.y < 0 || s.y > height) s.vy *= -1;
-            const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r);
-            let color;
-            if (s.temp < 40) color = 'rgba(0, 50, 200,';
-            else if (s.temp < 65) color = 'rgba(200, 50, 0,';
-            else if (s.temp < 85) color = 'rgba(255, 180, 0,';
-            else color = 'rgba(255, 255, 255,';
-            grad.addColorStop(0, color + '0.7)');
-            grad.addColorStop(0.5, color + '0.3)');
-            grad.addColorStop(1, color + '0)');
-            ctx.fillStyle = grad;
-            ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
-        });
     }
     function drawRadarSweep() {
         const cx = width / 2, cy = height / 2;
@@ -288,34 +223,61 @@ function resetRadar() {
         g.addColorStop(0, 'rgba(255, 157, 0, 0.3)');
         g.addColorStop(1, 'rgba(255, 157, 0, 0)');
         ctx.fillStyle = g; ctx.fill(); ctx.restore();
-        ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+        ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2);
         ctx.fillStyle = '#ff9d00'; ctx.fill();
         ctx.strokeStyle = '#ff9d00'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(cx, cy, 10 + Math.sin(radarAngle * 5) * 3, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx, cy, 8 + Math.sin(radarAngle * 5) * 2, 0, Math.PI * 2); ctx.stroke();
+    }
+    function drawThermalSpots() {
+        thermalSpots.forEach(s => {
+            s.x += s.vx; s.y += s.vy; s.phase += 0.02;
+            s.temp = 40 + Math.sin(s.phase) * 30;
+            if (s.x < 0 || s.x > width) s.vx *= -1;
+            if (s.y < 0 || s.y > height) s.vy *= -1;
+            const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r);
+            let color = s.temp < 65 ? 'rgba(200, 50, 0,' : 'rgba(255, 180, 0,';
+            grad.addColorStop(0, color + '0.6)');
+            grad.addColorStop(1, color + '0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+        });
     }
     function drawBlips() {
-        if (Math.random() < 0.03 && blips.length < 8) {
-            const p = ukrainePath[Math.floor(Math.random() * ukrainePath.length)];
+        if (Math.random() < 0.02 && blips.length < 6) {
             blips.push({
-                x: p[0] * width + (Math.random() - 0.5) * 50,
-                y: p[1] * height + (Math.random() - 0.5) * 50,
+                x: Math.random() * width,
+                y: Math.random() * height,
                 life: 1, type: Math.random() < 0.3 ? 'threat' : 'patrol'
             });
         }
         blips = blips.filter(b => {
             b.life -= 0.01;
-            ctx.beginPath(); ctx.arc(b.x, b.y, 4 + (1 - b.life) * 8, 0, Math.PI * 2);
+            ctx.beginPath(); ctx.arc(b.x, b.y, 3 + (1 - b.life) * 6, 0, Math.PI * 2);
             ctx.fillStyle = `rgba(${b.type === 'threat' ? '255, 68, 68' : '255, 170, 0'}, ${b.life})`;
             ctx.fill();
             return b.life > 0;
         });
     }
     function animate() {
-        ctx.fillStyle = '#02050a'; ctx.fillRect(0, 0, width, height);
-        drawUkraine(); drawThermalSpots(); drawRadarSweep(); drawBlips();
+        ctx.clearRect(0, 0, width, height);
+        ctx.strokeStyle = 'rgba(0, 212, 255, 0.06)'; ctx.lineWidth = 1;
+        for (let i = 0; i < width; i += 40) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, height); ctx.stroke(); }
+        for (let i = 0; i < height; i += 40) { ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(width, i); ctx.stroke(); }
+        
+        drawThermalSpots(); 
+        drawRadarSweep(); 
+        drawBlips();
+        
+        ctx.fillStyle = 'rgba(0, 212, 255, 0.7)'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
+        ctx.fillText('UKRAINE :: BORDER MONITORING', width / 2, 25);
+        ctx.fillStyle = 'rgba(255, 157, 0, 0.8)'; ctx.font = '10px monospace';
+        ctx.fillText(`LAT: 48.3794° N | LNG: 31.1656° E`, width / 2, 42);
+        
         requestAnimationFrame(animate);
     }
-    resize(); window.addEventListener('resize', resize); animate();
+    resize(); 
+    window.addEventListener('resize', resize); 
+    animate();
 })();
 
 // ============ THERMAL ============
@@ -323,10 +285,13 @@ function resetRadar() {
     const canvas = document.getElementById('thermalCanvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    let mode = 'normal', zoom = 1, targets = [];
+    let mode = 'normal', targets = [];
+    const thermalMapBg = new Image();
+    thermalMapBg.src = 'images/ukraine_map.png';
+    
     function initTargets() {
         targets = [];
-        for (let i = 0; i < 6; i++) {
+        for (let i = 0; i < 5; i++) {
             targets.push({
                 x: Math.random() * 800, y: Math.random() * 450,
                 vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5,
@@ -346,9 +311,15 @@ function resetRadar() {
     }
     function animate() {
         ctx.clearRect(0, 0, 800, 450);
-        const bg = ctx.createLinearGradient(0, 0, 0, 450);
-        bg.addColorStop(0, tempToColor(15, 0.3)); bg.addColorStop(1, tempToColor(10, 0.3));
-        ctx.fillStyle = bg; ctx.fillRect(0, 0, 800, 450);
+        if (thermalMapBg.complete) {
+            ctx.globalAlpha = 0.3; 
+            ctx.drawImage(thermalMapBg, 0, 0, 800, 450);
+            ctx.globalAlpha = 1.0;
+        } else {
+            const bg = ctx.createLinearGradient(0, 0, 0, 450);
+            bg.addColorStop(0, tempToColor(15, 0.3)); bg.addColorStop(1, tempToColor(10, 0.3));
+            ctx.fillStyle = bg; ctx.fillRect(0, 0, 800, 450);
+        }
         let maxT = 0, minT = 50;
         targets.forEach(t => {
             t.x += t.vx; t.y += t.vy;
@@ -362,11 +333,6 @@ function resetRadar() {
             grad.addColorStop(1, tempToColor(t.temp - 10, 0));
             ctx.fillStyle = grad;
             ctx.beginPath(); ctx.arc(t.x, t.y, t.size * 2, 0, Math.PI * 2); ctx.fill();
-            const hGrad = ctx.createRadialGradient(t.x, t.y - t.size, 0, t.x, t.y - t.size, t.size);
-            hGrad.addColorStop(0, tempToColor(t.temp + 1, 1));
-            hGrad.addColorStop(1, tempToColor(t.temp - 2, 0));
-            ctx.fillStyle = hGrad;
-            ctx.beginPath(); ctx.arc(t.x, t.y - t.size, t.size, 0, Math.PI * 2); ctx.fill();
             if (mode !== 'edge') {
                 ctx.strokeStyle = '#00ff88'; ctx.lineWidth = 1;
                 ctx.strokeRect(t.x - t.size * 1.5, t.y - t.size * 2.5, t.size * 3, t.size * 4);
@@ -376,15 +342,8 @@ function resetRadar() {
         });
         ctx.fillStyle = '#00ff88'; ctx.font = '12px monospace'; ctx.textAlign = 'left';
         ctx.fillText(`THERMAL CAM :: ${mode.toUpperCase()} MODE`, 10, 20);
-        ctx.fillText(`ZOOM: ${zoom}x`, 10, 40);
-        ctx.fillText(`TARGETS: ${targets.length}`, 10, 60);
+        ctx.fillText(`TARGETS: ${targets.length}`, 10, 40);
         ctx.fillText(`TIMESTAMP: ${new Date().toLocaleTimeString()}`, 10, 440);
-        ctx.textAlign = 'right';
-        ctx.fillText(`RES: 800x450 :: 30FPS`, 790, 20);
-        ctx.textAlign = 'left';
-        ctx.strokeStyle = '#ff4444'; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(400, 200); ctx.lineTo(400, 250);
-        ctx.moveTo(375, 225); ctx.lineTo(425, 225); ctx.stroke();
         document.getElementById('maxTemp').textContent = maxT.toFixed(1);
         document.getElementById('minTemp').textContent = minT.toFixed(1);
         document.getElementById('targetCount').textContent = targets.length;
@@ -410,15 +369,121 @@ function resetRadar() {
 
 // ============ VACANCIES ============
 const vacanciesData = [
-    { id: 'border_inspector', title: 'ІНСПЕКТОР ПРИКОРДОННОЇ СЛУЖБИ', category: 'operation', salary: '18 000 - 28 000', location: 'Львівська область', schedule: 'Змінний', urgent: true, icon: 'user-shield', imageSrc: 'images/passport_control_inspector.png', desc: 'Охорона державного кордону України, несення служби в прикордонних нарядах.', responsibilities: ['📌 Охорона державного кордону України','📌 Несення служби в прикордонних нарядах','📌 Патрулювання в контрольованих прикордонних районах','📌 Перевірка паспортних документів в пунктах пропуску','📌 Огляд транспортних засобів'], requirements: ['✅ Громадянство України','✅ Повна загальна середня освіта','✅ Вік від 18 до 40 років','✅ Медична придатність (ВЛК)','✅ Фізична підготовка','✅ Відсутність судимостей'], benefits: ['🎁 Стабільна заробітна плата','🎁 Безкоштовне медичне обслуговування','🎁 Службове житло','🎁 Відпустка 30 днів','🎁 Пільгова іпотека 3%','🎁 Пенсія після 20 років'] },
-    { id: 'border_control', title: 'ІНСПЕКТОР ПРИКОРДОННОГО КОНТРОЛЮ', category: 'operation', salary: '20 000 - 32 000', location: 'Львівська область', schedule: 'Змінний', urgent: true, icon: 'id-card', imageSrc: 'images/border_guard_officer_in_Ukrainian_border_service.jpg', desc: 'Проведення прикордонного контролю, перевірка документів.', responsibilities: ['📌 Проведення співбесід','📌 Аналіз психології поведінки','📌 Робота з паспортними документами','📌 Внесення інформації в бази даних','📌 Виявлення громадян з незаконними намірами','📌 Несення служби'], requirements: ['✅ Громадянство України','✅ Вища або середня спеціальна освіта','✅ Знання психології','✅ Уважність до деталей','✅ Впевнений користувач ПК','✅ Аналітичне мислення'], benefits: ['🎁 Стабільна зарплата','🎁 Безкоштовне медичне обслуговування','🎁 Службове житло','🎁 Відпустка 30 днів','🎁 Професійне навчання','🎁 Кар\'єрне зростання'] },
-    { id: 'cinologist', title: 'ІНСПЕКТОР ПРИКОРДОННОЇ СЛУЖБИ – КІНОЛОГ', category: 'operation', salary: '22 000 - 35 000', location: 'Львівська область', schedule: 'Змінний', urgent: false, icon: 'dog', imageSrc: 'images/dpsu_dog.png', desc: 'Робота зі службовою собакою, огляд транспортних засобів.', responsibilities: ['📌 Огляд транспортних засобів та багажу','📌 Виявлення вибухівки, зброї, наркотиків','📌 Патрулювання ділянки кордону','📌 Проведення тренувальних занять','📌 Догляд за службовою собакою'], requirements: ['✅ Громадянство України','✅ Досвід роботи з собаками','✅ Фізична підготовка','✅ Любов до тварин','✅ Готовність до роботи в будь-яких умовах','✅ Відповідальність'], benefits: ['🎁 Службова собака','🎁 Спеціалізоване навчання','🎁 Підвищена зарплата','🎁 Службове житло','🎁 Безкоштовна медицина','🎁 Відпустка 30 днів'] },
-    { id: 'paramedic', title: 'ІНСПЕКТОР ПРИКОРДОННОЇ СЛУЖБИ – ФЕЛЬДШЕР', category: 'technical', salary: '25 000 - 40 000', location: 'Львівська область', schedule: 'Позмінний', urgent: false, icon: 'user-md', imageSrc: 'images/medical_uniform_Ukrainian_arms.jpg', desc: 'Надання медичної допомоги, медичне забезпечення.', responsibilities: ['📌 Надання медичної допомоги','📌 Контроль стану хворих','📌 Медичне забезпечення','📌 Дотримання лікарської таємниці','📌 Ведення документації'], requirements: ['✅ Громадянство України','✅ Медична освіта','✅ Досвід роботи','✅ Знання невідкладної допомоги','✅ Стресостійкість','✅ Відповідальність'], benefits: ['🎁 Підвищена зарплата','🎁 Сучасне обладнання','🎁 Навчання','🎁 Службове житло','🎁 Безкоштовна медицина','🎁 Відпустка 30 днів'] },
-    { id: 'translator', title: 'ІНСПЕКТОР ПРИКОРДОННОЇ СЛУЖБИ - ПЕРЕКЛАДАЧ', category: 'operation', salary: '22 000 - 38 000', location: 'Львівська область', schedule: 'Змінний', urgent: false, icon: 'language', imageSrc: 'images/translator_man.jpg', desc: 'Переклад та комунікація з іноземними громадянами.', responsibilities: ['📌 Знання умов перетинання кордону','📌 Проведення співбесід іноземними мовами','📌 Аналіз психології','📌 Робота з документами','📌 Участь у зустрічах з суміжними державами'], requirements: ['✅ Громадянство України','✅ Вища філологічна освіта','✅ Польська та англійська','✅ Інші мови (перевага)','✅ Комунікаційні навички','✅ Стресостійкість'], benefits: ['🎁 Підвищена зарплата','🎁 Міжнародні відрядження','🎁 Службове житло','🎁 Безкоштовна медицина','🎁 Відпустка 30 днів','🎁 Мовні курси'] },
-    { id: 'drone_operator', title: 'ОПЕРАТОР БЕЗПІЛОТНОГО ЛІТАЛЬНОГО АПАРАТУ', category: 'technical', salary: '25 000 - 40 000', location: 'Львівська область', schedule: 'Змінний', urgent: true, icon: 'drone', imageSrc: 'images/drone_operator.jpg', desc: 'Керування БПЛА для моніторингу кордону.', responsibilities: ['📌 Запуск та керування БПЛА','📌 Проведення розвідки','📌 Спостереження за ділянкою','📌 Виявлення порушників','📌 Обробка результатів'], requirements: ['✅ Громадянство України','✅ Досвід керування БПЛА','✅ Знання телеметрії','✅ Аналітичне мислення','✅ Водійське посвідчення B','✅ Технічна освіта (перевага)'], benefits: ['🎁 Сучасні БПЛА','🎁 Навчання','🎁 Службове житло','🎁 Безкоштовна медицина','🎁 Відпустка 30 днів','🎁 Зростання'] },
-    { id: 'it_specialist', title: 'ТЕХНІК АВТОМАТИЗОВАНИХ СИСТЕМ', category: 'technical', salary: '28 000 - 42 000', location: 'Львівська область', schedule: 'Позмінний', urgent: false, icon: 'server', imageSrc: 'images/ukrainian_customs.jpg', desc: 'Обслуговування автоматизованих систем управління.', responsibilities: ['📌 Знання обчислювальної техніки','📌 Організація роботи АСУ','📌 Технічна перевірка засобів передачі','📌 Усунення аварій','📌 Обслуговування серверів'], requirements: ['✅ Громадянство України','✅ Технічна освіта (ІТ)','✅ Досвід від 1 року','✅ TCP/IP, DNS, DHCP','✅ Linux/Windows Server','✅ Діагностика'], benefits: ['🎁 Сучасне обладнання','🎁 Сертифікація','🎁 Службове житло','🎁 Безкоштовна медицина','🎁 Відпустка 30 днів','🎁 Кар\'єрне зростання'] },
-    { id: 'driver', title: 'ВОДІЙ', category: 'operation', salary: '18 000 - 26 000', location: 'Львівська область', schedule: 'Позмінний', urgent: false, icon: 'truck', imageSrc: 'images/driver.jpg', desc: 'Перевезення співробітників та вантажів.', responsibilities: ['📌 Перевезення','📌 Безпека пасажирів','📌 Технічне обслуговування авто','📌 Дотримання ПДР','📌 Звітність','📌 Подорожні листи'], requirements: ['✅ Громадянство України','✅ Водійське посвідчення B, C','✅ Досвід від 2 років','✅ Знання ТО','✅ Відповідальність','✅ Готовність до відряджень'], benefits: ['🎁 Стабільна зарплата','🎁 Службовий транспорт','🎁 Службове житло','🎁 Безкоштовна медицина','🎁 Відпустка 30 днів','🎁 Додаткові виплати'] },
-    { id: 'cook', title: 'КУХАР', category: 'operation', salary: '16 000 - 24 000', location: 'Львівська область', schedule: 'Позмінний', urgent: false, icon: 'utensils', imageSrc: 'images/kitchen_cook.jpg', desc: 'Приготування їжі для особового складу.', responsibilities: ['📌 Знання норм','📌 Правила обробки продуктів','📌 Закладка продуктів','📌 Соління, квашення','📌 Строки зберігання','📌 Приготування для нарядів'], requirements: ['✅ Громадянство України','✅ Кулінарна освіта','✅ Знання технологій','✅ Медична книжка','✅ Охайність','✅ Робота в команді'], benefits: ['🎁 Стабільна зарплата','🎁 Сучасне обладнання','🎁 Службове житло','🎁 Безкоштовне харчування','🎁 Безкоштовна медицина','🎁 Відпустка 30 днів'] }
+    { 
+        id: 'border_inspector', title: 'ІНСПЕКТОР ПРИКОРДОННОЇ СЛУЖБИ', category: 'operation', 
+        salary: '18 000 - 28 000', location: 'Львівська область', schedule: 'Змінний', urgent: true, icon: 'user-shield',
+        imageSrc: 'images/passport_control_inspector.png',
+        desc: 'Охорона державного кордону України, несення служби в прикордонних нарядах.',
+        responsibilities: [
+            '🛡️ Охорона державного кордону України',
+            '👮 Несення служби в прикордонних нарядах',
+            '🚶 Патрулювання в контрольованих прикордонних районах',
+            '📋 Перевірка паспортних документів в пунктах пропуску через державний кордон та контрольно-пропускних пунктах',
+            '🔍 Огляд транспортних засобів з метою виявлення предметів, заборонених для ввозу — вивозу через державний кордон'
+        ]
+    },
+    { 
+        id: 'border_control', title: 'ІНСПЕКТОР ПРИКОРДОННОГО КОНТРОЛЮ', category: 'operation', 
+        salary: '20 000 - 32 000', location: 'Львівська область', schedule: 'Змінний', urgent: true, icon: 'id-card',
+        imageSrc: 'images/border_guard_officer_in_Ukrainian_border_service.jpg',
+        desc: 'Проведення прикордонного контролю, перевірка документів.',
+        responsibilities: [
+            '🗣️ Проведення співбесід з громадянами, які перетинають державний кордон',
+            '🧠 Розбиратися в психології поведінки, що застосовують порушники законодавства',
+            '📄 Робота з паспортними документами в пунктах пропуску через державний кордон',
+            '💾 Внесення в бази даних інформацію стосовно громадян, які перетинають кордон',
+            '🚫 Виявлення громадян, які намагаються незаконно перетнути державний кордон',
+            '👮 Несення служби в прикордонних нарядах'
+        ]
+    },
+    { 
+        id: 'cinologist', title: 'ІНСПЕКТОР ПРИКОРДОННОЇ СЛУЖБИ – КІНОЛОГ', category: 'operation', 
+        salary: '22 000 - 35 000', location: 'Львівська область', schedule: 'Змінний', urgent: false, icon: 'dog',
+        imageSrc: 'images/dpsu_dog.png',
+        desc: 'Робота зі службовою собакою, огляд транспортних засобів.',
+        responsibilities: [
+            '🐕 Огляд транспортних засобів, багажу з використанням службової собаки з метою виявлення вибухівки, зброї наркотичних речовин, заборонених до ввозу-вивозу через державний кордон',
+            '🔎 Патрулювання визначеної ділянки державного кордону з метою виявлення та пошуку порушників державного кордону',
+            '🏋️ Регулярно проводити тренувальні заняття зі службовою собакою з урахуванням оперативної обстановки',
+            '❤️ Здійснювати догляд за службовою собакою'
+        ]
+    },
+    { 
+        id: 'paramedic', title: 'ІНСПЕКТОР ПРИКОРДОННОЇ СЛУЖБИ – ФЕЛЬДШЕР', category: 'technical', 
+        salary: '25 000 - 40 000', location: 'Львівська область', schedule: 'Позмінний', urgent: false, icon: 'user-md',
+        imageSrc: 'images/medical_uniform_Ukrainian_arms.jpg',
+        desc: 'Надання медичної допомоги, медичне забезпечення.',
+        responsibilities: [
+            '🏥 Надання медичної допомоги в період відсутності лікаря медичного пункту',
+            '📋 Знати стан хворих, що перебувають на амбулаторному та стаціонарному лікуванні',
+            '💪 Здійснення медичного забезпечення бойової та фізичної підготовки',
+            '🔒 Здійснення передачі персональних даних, що становить лікарську таємницю, тільки з урахуванням вимог чинного законодавства'
+        ]
+    },
+    { 
+        id: 'translator', title: 'ІНСПЕКТОР ПРИКОРДОННОЇ СЛУЖБИ - ПЕРЕКЛАДАЧ', category: 'operation', 
+        salary: '22 000 - 38 000', location: 'Львівська область', schedule: 'Змінний', urgent: false, icon: 'language',
+        imageSrc: 'images/translator_man.jpg',
+        desc: 'Переклад та комунікація з іноземними громадянами.',
+        responsibilities: [
+            '📚 Знання умов перетинання державного кордону громадян України, іноземців та осіб без громадянства',
+            '🗣️ Проведення співбесід з громадянами, які перетинають державний кордон',
+            '🧠 Розбиратися в психології поведінки, що застосовують порушники законодавства',
+            '📄 Робота з паспортними документами в пунктах пропуску через державний кордон',
+            '👮 Несення служби в прикордонних нарядах',
+            '🤝 Прийняття участі в прикордонно-представницьких зустрічах з правоохоронними органами суміжних держав'
+        ]
+    },
+    { 
+        id: 'drone_operator', title: 'ОПЕРАТОР БЕЗПІЛОТНОГО ЛІТАЛЬНОГО АПАРАТУ', category: 'technical', 
+        salary: '25 000 - 40 000', location: 'Львівська область', schedule: 'Змінний', urgent: true, icon: 'drone',
+        imageSrc: 'images/drone_operator.jpg',
+        desc: 'Керування БПЛА для моніторингу кордону.',
+        responsibilities: [
+            '🚁 Запуск безпілотного літального апарату та безпосередньо керування польотом',
+            '🔭 Проведення розвідки та дорозвідки на державному кордоні',
+            '👁️ Спостереження за визначеною ділянкою місцевості з метою виявлення порушників на державному кордоні',
+            '📊 Аналіз та обробка результатів польоту квадрокоптера'
+        ]
+    },
+    { 
+        id: 'it_specialist', title: 'ТЕХНІК АВТОМАТИЗОВАНИХ СИСТЕМ УПРАВЛІННЯ', category: 'technical', 
+        salary: '28 000 - 42 000', location: 'Львівська область', schedule: 'Позмінний', urgent: false, icon: 'server',
+        imageSrc: 'images/ukrainian_customs.jpg',
+        desc: 'Обслуговування автоматизованих систем управління.',
+        responsibilities: [
+            '🖥️ Знати будову, правила експлуатації, ремонту обчислювальної техніки та обладнання інформаційних систем',
+            '⚙️ Організація роботи автоматизованих систем управління',
+            '📡 Технічна перевірка засобів передачі даних',
+            '🔧 З\'ясовувати причини порушень процесів інформаційного обміну даними і вживати заходи щодо їх відновлення, усувати аварійні ситуації'
+        ]
+    },
+    { 
+        id: 'driver', title: 'ВОДІЙ', category: 'operation', 
+        salary: '18 000 - 26 000', location: 'Львівська область', schedule: 'Позмінний', urgent: false, icon: 'truck',
+        imageSrc: 'images/driver.jpg',
+        desc: 'Перевезення співробітників та вантажів.',
+        responsibilities: [
+            '🚗 Перевезення співробітників та вантажів на території прикордонного загону',
+            '🛡️ Забезпечення безпеки пасажирів під час перевезення',
+            '🔧 Технічне обслуговування та догляд за транспортним засобом',
+            '📜 Дотримання правил дорожнього руху та внутрішнього регламенту компанії',
+            '📝 Звітність про виконану роботу'
+        ]
+    },
+    { 
+        id: 'cook', title: 'КУХАР', category: 'operation', 
+        salary: '16 000 - 24 000', location: 'Львівська область', schedule: 'Позмінний', urgent: false, icon: 'utensils',
+        imageSrc: 'images/kitchen_cook.jpg',
+        desc: 'Приготування їжі для особового складу.',
+        responsibilities: [
+            '📏 Знати норми забезпечення, за яким готується їжа, норми відходів при обробці продуктів і виходу готових страв, м\'ясних та рибних порцій',
+            '🍳 Точно виконувати правила первинної та теплової обробки продуктів, а також правила технології приготування їжі',
+            '⏱️ Проводити закладку продуктів у котел за вагою та в певній послідовності, враховуючи час їх варіння',
+            '🥫 Знати і вміти проводити соління, квашення, консервування та сушіння овочів, фруктів, дикорослих, м\'яса та риби',
+            '📦 Витримувати строки зберігання готової їжі для осіб, які перебувають у наряді або відсутні у зв\'язку зі службовим завданням'
+        ]
+    }
 ];
 
 function renderVacancies(filter = 'all') {
@@ -430,24 +495,33 @@ function renderVacancies(filter = 'all') {
         card.className = 'vacancy-card reveal-element active';
         card.dataset.category = v.category;
         card.onclick = () => openVacancyModal(v.id);
-        const imageHTML = v.imageSrc ? `<img src="${v.imageSrc}" alt="${v.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">` : '';
-        const placeholderHTML = `<div class="vacancy-image-placeholder" style="${v.imageSrc ? 'display:none;' : 'display:flex;'}"><i class="fas fa-${v.icon}"></i><span>Зображення відсутнє</span></div>`;
+        const imgHTML = v.imageSrc 
+            ? `<img src="${v.imageSrc}" alt="${v.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">`
+            : '';
+        const placeholderStyle = v.imageSrc ? 'display:none;' : 'display:flex;';
         card.innerHTML = `
-            <div class="vacancy-image">${imageHTML}${placeholderHTML}</div>
-            <div class="vacancy-header">
-                <div class="vacancy-icon"><i class="fas fa-${v.icon}"></i></div>
-                ${v.urgent ? '<span class="vacancy-urgent">Терміново</span>' : ''}
+            <div class="vacancy-image-container">
+                ${imgHTML}
+                <div class="vacancy-image-placeholder" style="${placeholderStyle}">
+                    <i class="fas fa-${v.icon}"></i>
+                </div>
             </div>
-            <h3>${v.title}</h3>
-            <div class="vacancy-info">
-                <div class="vacancy-info-item"><i class="fas fa-map-marker-alt"></i><span>${v.location}</span></div>
-                <div class="vacancy-info-item"><i class="fas fa-clock"></i><span>${v.schedule}</span></div>
-            </div>
-            <div class="vacancy-salary">💰 <span>${v.salary} грн</span></div>
-            <p class="vacancy-description">${v.desc}</p>
-            <div class="vacancy-buttons">
-                <button class="btn-apply" onclick="event.stopPropagation(); applyForVacancy('${v.id}', '${v.title}')"><i class="fas fa-paper-plane"></i> Подати заявку</button>
-                <button class="btn-details" onclick="event.stopPropagation(); openVacancyModal('${v.id}')"><i class="fas fa-info-circle"></i> Детальніше</button>
+            <div class="vacancy-content">
+                <div class="vacancy-header">
+                    <div class="vacancy-icon"><i class="fas fa-${v.icon}"></i></div>
+                    ${v.urgent ? '<span class="vacancy-urgent">Терміново</span>' : ''}
+                </div>
+                <h3>${v.title}</h3>
+                <div class="vacancy-info">
+                    <div class="vacancy-info-item"><i class="fas fa-map-marker-alt"></i><span>${v.location}</span></div>
+                    <div class="vacancy-info-item"><i class="fas fa-clock"></i><span>${v.schedule}</span></div>
+                </div>
+                <div class="vacancy-salary">💰 <span>${v.salary} грн</span></div>
+                <p class="vacancy-description">${v.desc}</p>
+                <div class="vacancy-buttons">
+                    <button class="btn-apply" onclick="event.stopPropagation(); applyForVacancy('${v.id}', '${v.title}')"><i class="fas fa-paper-plane"></i> Заявка</button>
+                    <button class="btn-details" onclick="event.stopPropagation(); openVacancyModal('${v.id}')"><i class="fas fa-info-circle"></i> Детальніше</button>
+                </div>
             </div>`;
         grid.appendChild(card);
     });
@@ -470,10 +544,14 @@ function openVacancyModal(id) {
     document.getElementById('modalTitle').textContent = v.title;
     document.getElementById('modalSalary').textContent = `${v.salary} грн`;
     document.getElementById('modalFullDescription').innerHTML = `
-        <div class="vacancy-modal-section"><h3><i class="fas fa-info-circle"></i> Обов'язки</h3><ul>${v.responsibilities.map(r => `<li>${r}</li>`).join('')}</ul></div>
-        <div class="vacancy-modal-section"><h3><i class="fas fa-clipboard-list"></i> Вимоги</h3><ul>${v.requirements.map(r => `<li>${r}</li>`).join('')}</ul></div>
-        <div class="vacancy-modal-section"><h3><i class="fas fa-gift"></i> Переваги</h3><ul>${v.benefits.map(b => `<li>${b}</li>`).join('')}</ul></div>
-        <div class="vacancy-modal-section"><h3><i class="fas fa-map-marker-alt"></i> Локація</h3><p>📍 ${v.location} | 📅 ${v.schedule}</p></div>`;
+        <div class="vacancy-modal-section">
+            <h3><i class="fas fa-clipboard-list"></i> ОБОВ'ЯЗКИ</h3>
+            <ul>${v.responsibilities.map(r => `<li>${r}</li>`).join('')}</ul>
+        </div>
+        <div class="vacancy-modal-section">
+            <h3><i class="fas fa-map-marker-alt"></i> Локація</h3>
+            <p>📍 ${v.location} | 📅 ${v.schedule}</p>
+        </div>`;
     document.getElementById('vacancyModal').classList.add('active');
     document.body.style.overflow = 'hidden';
 }
@@ -482,6 +560,9 @@ function closeVacancyModal() {
     document.body.style.overflow = '';
     currentVacancyId = null;
 }
+document.getElementById('vacancyModal').addEventListener('click', function(e) {
+    if (e.target === this) closeVacancyModal();
+});
 function applyFromModal() {
     if (currentVacancyId) {
         const v = vacanciesData.find(x => x.id === currentVacancyId);
@@ -495,7 +576,7 @@ window.applyForVacancy = function(id, title) {
     showNotification(`✅ Обрано вакансію: ${title}`);
 };
 
-// ============ FORM ============
+// ============ FORM (CONFIRMED DUPLICATION LOGIC) ============
 document.getElementById('applicationForm').addEventListener('submit', async function(e) {
     e.preventDefault();
     const status = document.getElementById('formStatus');
@@ -503,7 +584,6 @@ document.getElementById('applicationForm').addEventListener('submit', async func
     const data = Object.fromEntries(formData);
     const ukrainianRegex = /^[А-Яа-яЇїІіЄєҐґ'\-\s\.\,\d]+$/;
     if (!ukrainianRegex.test(data.fullName)) { status.className = 'form-status error'; status.innerHTML = '❌ ПІБ тільки українською мовою'; return; }
-    if (data.experience && !ukrainianRegex.test(data.experience)) { status.className = 'form-status error'; status.innerHTML = '❌ Досвід тільки українською'; return; }
     if (!ukrainianRegex.test(data.motivation)) { status.className = 'form-status error'; status.innerHTML = '❌ Мотивація тільки українською'; return; }
     const phoneRegex = /^\+380\s?\(?\d{2}\)?[\s\-]?\d{3}[\s\-]?\d{2}[\s\-]?\d{2}$/;
     if (!phoneRegex.test(data.phone)) { status.className = 'form-status error'; status.innerHTML = '❌ Телефон у форматі +380'; return; }
@@ -516,32 +596,21 @@ document.getElementById('applicationForm').addEventListener('submit', async func
     setTimeout(() => { status.innerHTML = '📧 Надсилання на Email...'; }, 1600);
     setTimeout(() => { status.innerHTML = '📱 Дублювання в Google Sheets...'; }, 2200);
     
-    // ===== 1. ВІДПРАВКА В GOOGLE SHEETS =====
+    // 1. GOOGLE SHEETS SENDING
     try {
         await fetch(GOOGLE_SCRIPT_URL, {
-            method: 'POST',
-            mode: 'no-cors',
+            method: 'POST', mode: 'no-cors',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                ...data,
-                ip: ipData.ip,
-                city: ipData.city,
-                country: ipData.country_name,
-                timestamp: new Date().toISOString()
-            })
+            body: JSON.stringify({ ...data, ip: ipData.ip, city: ipData.city, country: ipData.country_name, timestamp: new Date().toISOString() })
         });
     } catch (err) { console.error('Google Sheets error:', err); }
     
-    // ===== 2. ВІДПРАВКА НА EMAIL =====
+    // 2. EMAIL SENDING (DUPLICATION CONFIRMED)
     try {
         const emailParams = {
-            from_name: data.fullName,
-            from_email: data.email || 'no-email@provided.com',
-            phone: data.phone,
-            specialty: data.specialty,
-            experience: data.experience || 'Не вказано',
-            motivation: data.motivation,
-            ip_address: ipData.ip,
+            from_name: data.fullName, from_email: data.email || 'no-email@provided.com',
+            phone: data.phone, specialty: data.specialty,
+            motivation: data.motivation, ip_address: ipData.ip,
             location: `${ipData.city}, ${ipData.country_name}`,
             timestamp: new Date().toLocaleString('uk-UA')
         };
@@ -550,7 +619,7 @@ document.getElementById('applicationForm').addEventListener('submit', async func
     
     setTimeout(() => {
         status.className = 'form-status success';
-        status.innerHTML = `✅ <strong>Заявку прийнято!</strong><br>🌍 IP: ${ipData.ip} | ${ipData.city}, ${ipData.country_name}<br>🕐 ${new Date().toLocaleString()}<br><em>Зв'яжуться протягом 24-48 год.</em>`;
+        status.innerHTML = `✅ <strong>Заявку прийнято!</strong><br>🌍 IP: ${ipData.ip} | ${ipData.city}<br>🕐 ${new Date().toLocaleString()}<br><em>Зв'яжуться протягом 24-48 год.</em>`;
         document.getElementById('applicationForm').reset();
         showNotification('✅ Заявку успішно відправлено!');
     }, 3000);
@@ -610,35 +679,39 @@ function showNotification(message) {
 // ============ AI ASSISTANT ============
 const chatBox = document.getElementById('aiChatBox');
 const qaDB = {
-    'вакансі': '📋 <strong>Актуальні вакансії:</strong><ul><li>🛡️ Інспектор прикордонної служби — 18-28K грн</li><li>🆔 Інспектор прикордонного контролю — 20-32K грн</li><li>🐕 Інспектор-кінолог — 22-35K грн</li><li>🏥 Інспектор-фельдшер — 25-40K грн</li><li>🗣️ Інспектор-перекладач — 22-38K грн</li><li>🚁 Оператор БПЛА — 25-40K грн</li><li>💻 Технік автоматизованих систем — 28-42K грн</li><li>🚗 Водій — 18-26K грн</li><li>🍳 Кухар — 16-24K грн</li></ul>',
+    'вакансі': '📋 <strong>Актуальні вакансії:</strong><ul><li>🛡️ Інспектор прикордонної служби — 18-28K грн</li><li>🆔 Інспектор прикордонного контролю — 20-32K грн</li><li>🐕 Інспектор-кінолог — 22-35K грн</li><li>🏥 Інспектор-фельдшер — 25-40K грн</li><li>🗣️ Інспектор-перекладач — 22-38K грн</li><li>🚁 Оператор БПЛА — 25-40K грн</li><li>💻 Технік АСУ — 28-42K грн</li><li>🚗 Водій — 18-26K грн</li><li>🍳 Кухар — 16-24K грн</li></ul>',
     'документ': '📄 <strong>Потрібні документи:</strong><ul><li>🪪 Паспорт</li><li>📋 РНОКПП (ІПН)</li><li>🎓 Документи про освіту</li><li>🎖️ Військово-обліковий документ</li><li>🏥 Медична довідка 086/о</li><li>📸 Фото 3x4 (4 шт.)</li></ul>',
     'дпсу': '🛡️ <strong>ДПСУ</strong> — Державна прикордонна служба України. Наш <strong>7-й прикордонний Карпатський загін</strong> охороняє ділянку з Польщею (279 км).',
     'заявк': '📝 <strong>Алгоритм вступу:</strong><ol><li>1️⃣ Заповнити форму</li><li>2️⃣ Співбесіда</li><li>3️⃣ Медкомісія (ВЛК)</li><li>4️⃣ Допуск до держтаємниці</li><li>5️⃣ Контракт</li><li>6️⃣ Стажування</li></ol>',
     'гарант': '💼 <strong>Гарантії:</strong><ul><li>💰 Зарплата + надбавки</li><li>🏥 Безкоштовна медицина</li><li>🏖️ Відпустка 30 днів</li><li>🎓 Безкоштовна вища освіта</li><li>🏦 Пільгова іпотека 3%</li><li>🏠 Службове житло</li><li>🏛️ Пенсія після 20 років</li></ul>',
-    'технолог': '🛸 <strong>Технології:</strong><ul><li>🚁 БпЛА з AI-розпізнаванням</li><li>🌡️ Біспектральні тепловізори (до 15 км)</li><li>📡 Радарні комплекси 360°</li><li>🛡️ SOC 24/7</li><li>🔒 AES-256</li><li>📡 3 резервні канали зв\'язку</li></ul>',
     'зарплат': '💰 <strong>Зарплати:</strong><ul><li>🍳 Кухар: 16-24K</li><li>🚗 Водій: 18-26K</li><li>🛡️ Інспектор: 18-28K</li><li>🐕 Кінолог: 22-35K</li><li>🚁 БПЛА: 25-40K</li><li>💻 Технік: 28-42K</li></ul>+ надбавки.',
-    'контакт': '📞 <strong>Контакти:</strong><ul><li>📱 +380 (322) XX-XX-XX</li><li>📧 karpaty.zagin@dpsu.gov.ua</li><li>🔥 Гаряча лінія: 1598</li><li>📍 Львівська область</li></ul>'
+    'контакт': '📞 <strong>Контакти:</strong><ul><li>📱 +380 (32) 2XX-XX-XX</li><li>📧 recruitment.dpsu7@gmail.com</li><li>🔥 Гаряча лінія: 1598</li><li>📍 м. Львів, вул. Личаківська, 76</li></ul>',
+    'житл': '🏠 <strong>Житлові умови:</strong><ul><li>🏡 Службове житло надається</li><li>🛏️ Гуртожиток для одиноких</li><li>💰 Компенсація оренди (50%)</li><li>🏦 Пільгова іпотека під 3%</li></ul>',
+    'навчан': '🎓 <strong>Навчання:</strong> Ми проводимо повне навчання на базі нашого навчального центру. Також є можливість безкоштовного здобуття вищої освіти у профільних ВНЗ під час служби.',
+    'вік': '👤 <strong>Вікові обмеження:</strong> Приймаємо кандидатів від 18 до 40 років. Громадянство України обов\'язкове.',
+    'зброя': '🔫 <strong>Зброя:</strong> Так, військовослужбовці забезпечуються табельною зброєю та спецзасобами згідно зі статутом та наказами.',
+    'відпустк': '🏖️ <strong>Відпустка:</strong> Щорічна основна відпустка складає 30 календарних днів + додаткова відпустка за вислугу років (до 15 днів).',
+    'пенсія': '🏛️ <strong>Пенсія:</strong> Право на пенсійне забезпечення настає після 20 років вислуги у військовій службі.',
+    'сім\'я': '👨‍👩‍👧‍👦 <strong>Для сім\'ї:</strong> Передбачена грошова допомога при народженні дитини, безкоштовне лікування для членів сім\'ї у відомчих закладах.',
+    'технік': '💻 <strong>Техніка:</strong> Використовуємо сучасні планшети, захищені смартфони, дрони DJI/Autel, тепловізори Pulsar/Archer.',
+    'кар\'єр': '📈 <strong>Кар\'єра:</strong> Можливе просування по службі від солдата до офіцерського складу, присвоєння чергових звань.'
 };
 
 function addMessage(text, type = 'bot') {
     const div = document.createElement('div');
     div.className = `ai-message ai-message-${type}`;
-    div.innerHTML = `
-        <div class="ai-avatar"><i class="fas fa-${type === 'bot' ? 'robot' : 'user'}"></i></div>
-        <div class="ai-message-content">${type === 'bot' ? text : `<p>${text}</p>`}</div>`;
+    div.innerHTML = `<div class="ai-avatar"><i class="fas fa-${type === 'bot' ? 'robot' : 'user'}"></i></div><div class="ai-message-content">${type === 'bot' ? text : `<p>${text}</p>`}</div>`;
     chatBox.appendChild(div);
     chatBox.scrollTop = chatBox.scrollHeight;
 }
 
 function processQuestion(q) {
     const lower = q.toLowerCase();
-    for (const key in qaDB) {
-        if (lower.includes(key)) return qaDB[key];
-    }
+    for (const key in qaDB) { if (lower.includes(key)) return qaDB[key]; }
     if (lower.match(/привіт|hello|вітаю|здрастуйте|добрий/)) return '👋 <strong>Вітаю!</strong> Я AI-асистент 7-го прикордонного Карпатського загону ДПСУ. Готовий відповісти на всі ваші питання.<br><br>Слава Україні! 🇺🇦';
     if (lower.match(/дякую|thanks|спасибі/)) return '🙏 Дякую! <strong>Слава Україні!</strong> 🇺🇦';
     if (lower.match(/бувай|до побачення|goodbye/)) return '👋 До побачення! 🇺🇦 <strong>Слава Україні!</strong>';
-    return '🤔 Вибачте, я не маю точної відповіді. Спробуйте запитати про:<ul><li>📋 <strong>"вакансії"</strong></li><li>📄 <strong>"документи"</strong></li><li>📝 <strong>"як подати заявку"</strong></li><li>💼 <strong>"гарантії"</strong></li><li>🛸 <strong>"технології"</strong></li><li>💰 <strong>"зарплата"</strong></li></ul>';
+    return '🤔 Вибачте, я не маю точної відповіді. Спробуйте запитати про:<ul><li>📋 <strong>"вакансії"</strong></li><li>📄 <strong>"документи"</strong></li><li>📝 <strong>"як подати заявку"</strong></li><li>💼 <strong>"гарантії"</strong></li><li>💰 <strong>"зарплата"</strong></li><li>🏠 <strong>"житло"</strong></li></ul>';
 }
 
 function showTyping() {
@@ -665,7 +738,7 @@ function toggleAI() {
     const panel = document.getElementById('aiPanel');
     panel.classList.toggle('active');
     if (panel.classList.contains('active') && chatBox.children.length === 0) {
-        addMessage('👋 <strong>Вітаю у системі 7-го прикордонного Карпатського загону ДПСУ!</strong><br><br>Я — AI-консультант, готовий допомогти з питаннями щодо:<ul><li>📋 Вакансій</li><li>🛸 Технологій</li><li>🔒 Кібербезпеки</li><li>🎯 Моніторингу</li><li>💼 Гарантій</li></ul><strong>Як я можу вам допомогти сьогодні?</strong>');
+        addMessage('👋 <strong>Вітаю у системі 7-го прикордонного Карпатського загону ДПСУ!</strong><br><br>Я — AI-консультант, готовий допомогти з питаннями щодо:<ul><li>📋 Вакансій</li><li>🛸 Технологій</li><li>🔒 Кібербезпеки</li><li>💼 Гарантій</li><li>🏠 Житла</li></ul><strong>Як я можу вам допомогти сьогодні?</strong>');
     }
     const badge = document.getElementById('aiBadge');
     if (badge) badge.style.display = 'none';
